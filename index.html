@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document Setup & Metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test</title>
+    
+    <!-- External Fonts (Fira Code for typing text, Outfit for UI text) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+    <!-- Animated background glowing elements (blobs) -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- Main UI Container with Glassmorphism frosted-glass effect -->
+    <div class="container glass-panel">
+        
+        <!-- App Header Section -->
+        <header>
+            <h1 class="gradient-text">Typing Speed Test</h1>
+            <p class="subtitle">Test your typing speed and accuracy</p>
+        </header>
+        
+        <!-- Statistics Section (Timer, WPM, Accuracy grids) -->
+        <div class="stats-container">
+            <!-- Timer Card -->
+            <div class="stat-card">
+                <div class="stat-icon time-icon">⏱️</div>
+                <div class="stat-info">
+                    <span class="stat-label">Time Left</span>
+                    <span class="stat-value"><span id="timer">60</span>s</span>
+                </div>
+            </div>
+            
+            <!-- Speed (WPM) Card -->
+            <div class="stat-card">
+                <div class="stat-icon wpm-icon">⌨️</div>
+                <div class="stat-info">
+                    <span class="stat-label">Speed</span>
+                    <span class="stat-value"><span id="wpm">0</span> <small>WPM</small></span>
+                </div>
+            </div>
+            
+            <!-- Accuracy Card -->
+            <div class="stat-card">
+                <div class="stat-icon acc-icon">🎯</div>
+                <div class="stat-info">
+                    <span class="stat-label">Accuracy</span>
+                    <span class="stat-value"><span id="accuracy">100</span>%</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Typing Area -->
+        <div class="typing-area" id="typing-area">
+            <!-- Container where the quote characters will be generated as <span> elements -->
+            <div id="quote-display" class="quote-display"></div>
+            
+            <!-- Visually hidden textarea: Captures user input on all devices seamlessly while maintaining custom visual cursor -->
+            <textarea id="quote-input" class="quote-input" autofocus autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+        </div>
+        
+        <!-- Controls Section -->
+        <div class="controls">
+            <!-- Button to reload/restart the test -->
+            <button id="reset-btn" class="primary-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Restart Test
+            </button>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
